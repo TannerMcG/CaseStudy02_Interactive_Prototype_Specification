@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, reactive, ref } from 'vue'
+import { computed, nextTick, reactive, ref } from 'vue'
 
 import AppHeader from './components/AppHeader.vue'
 import FilterBar from './components/FilterBar.vue'
@@ -27,6 +27,7 @@ const cartItems = ref<CartItem[]>([])
 const isCartOpen = ref(false)
 const isProfileOpen = ref(false)
 const liveMessage = ref('')
+let returnFocusTarget: HTMLElement | null = null
 
 const filteredParts = computed(() => {
     const normalizedSearch = filters.search.toLowerCase().trim()
@@ -63,14 +64,14 @@ const filteredParts = computed(() => {
 })
 
 const cartCount = computed(() => {
-    cartItems.value.reduce(
+    return cartItems.value.reduce(
         (total, item) => total + item.quantity,
         0
     )
 })
 
 const cartSubTotal = computed(() => {
-    cartItems.value.reduce(
+    return cartItems.value.reduce(
         (total, item) => total + item.price * item.quantity,
         0
     )
@@ -84,15 +85,59 @@ function resetFilters(): void {
 }
 
 function addToCart(part: PartItem): void {
-    // TODO
+    if (part.stock === 0) {
+        liveMessage.value = `${part.name} is currently out of stock`
+        return
+    }
+
+    const existingItem = cartItems.value.find((item) => item.id === part.id)
+    if (existingItem) {
+        if (existingItem.quantity >= part.stock) {
+            liveMessage.value = `Maximum available quantity reached for ${part.name}`
+            return
+        }
+        existingItem.quantity += 1
+    } else {
+        cartItems.value.push({
+            id: part.id,
+            name: part.name,
+            category: part.category,
+            price: part.price,
+            quantity: 1
+        })
+    }
+
+    liveMessage.value = `${part.name} added to cart`
 }
 
 function changeQuantity(id: string, amount: number): void {
-    // TODO
+    const item = cartItems.value.find((cartItem) => cartItem.id === id)
+    if (!item) return
+
+    const part = catalog.value.find((catalogItem) => catalogItem.id === id)
+    const stock = part?.stock ?? item.quantity
+    const nextQuantity = item.quantity + amount
+
+    if (nextQuantity <= 0) {
+        removeFromCart(id)
+        return
+    }
+
+    if (nextQuantity > stock) {
+        liveMessage.value = `Only ${stock} units of ${item.name} are available`
+        return
+    }
+
+    item.quantity = nextQuantity
+    liveMessage.value = `${item.name} quantity updated to ${item.quantity}`
 }
 
 function removeFromCart(id: string): void {
-    // TODO
+    const item = cartItems.value.find((cartItem) => cartItem.id === id)
+    if (!item) return
+
+    cartItems.value = cartItems.value.filter((cartItem) => cartItem.id !== id)
+    liveMessage.value = `${item.name} removed from cart`
 }
 
 function clearCart(): void {
@@ -101,20 +146,37 @@ function clearCart(): void {
 }
 
 function openCart(): void {
+    returnFocusTarget = document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null
     isCartOpen.value = true
 }
 
 function closeCart(): void {
     isCartOpen.value = false
+    void nextTick(() => returnFocusTarget?.focus())
 }
 
 function openProfile(): void {
+    returnFocusTarget = document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null
     isCartOpen.value = false
     isProfileOpen.value = true
+}
+
+function closeProfile(): void {
+    isProfileOpen.value = false
+    void nextTick(() => {
+        const cartButton = document.querySelector<HTMLButtonElement>('.cart-button')
+        cartButton?.focus()
+    })
 }
 </script>
 
 <template>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
     <AppHeader
         :cart-count="cartCount"
         :cart-subtotal="cartSubTotal"
@@ -126,7 +188,7 @@ function openProfile(): void {
             <p class="eyebrow">PC Catalog</p>
 
             <h1 id="page-title">
-                Build you dream PC.
+                Build your dream PC.
             </h1>
 
             <p class="hero-description">
@@ -166,7 +228,7 @@ function openProfile(): void {
                         @reset="resetFilters"
                     />
 
-                    <div v-else class="product-gird">
+                    <div v-else class="product-grid">
                         <PartCard
                           v-for="part in filteredParts"
                           :key="part.id"
@@ -192,7 +254,7 @@ function openProfile(): void {
 
     <ProfileModal
       :open="isProfileOpen"
-      @close="isProfileOpen = false"
+      @close="closeProfile"
     />
 
     <p
