@@ -4,6 +4,7 @@
 **Target Directory:** `phase3_prototype/`  
 **Tech Stack:** Vue 3 + TypeScript + Vite (External CSS Design Tokens)  
 **Hosting:** Vercel (Root Directory set to `phase3_prototype`)  
+**Live Prototype:** [https://cs3650phase3.vercel.app](https://cs3650phase3.vercel.app)  
 **Due Date:** Friday, December 4, 2026
 
 ---
@@ -94,19 +95,36 @@ Implement end-to-end interactivity for both core flows from phase 2 with interac
 
 ---
 
-## 5. Depoyment, Testing & Final Packaging
+## 5. Deployment, Testing & Final Packaging
 
-1. ### Deploy to Vercel:
-  * **Import**
-    `TannerMcG/CaseStudy02_Interactive_Prototype_Specificaion` into Vercel.
-  * Set **Root Directory** to `phase3_prototype` an deploy.
-  * Place the live Vercel URL prominently at the top of the root `README.md`
-2. ### Run Summative Usability Study (3-5 Participants):
-  * Exectue the standardized testing protocol (`emirical_usability/Usability_Protocol_SUS.pdf`) on the live Vercel prototype.
-  * Log `Task_Completion_Time_sec`, binary `Task_Completion_Rate`, and `Error_Frequency` across both tasks.
-  * Administer your Google Forms 10-item SUS survey and calculate the normalized score:
-    ### SUS = [$\sum$(Odd Item Score - 1) + $\sum$(5 - Even Item Scores)] x 2.5
-  * Compare Phase 3 SUS and error rates against phase 1 diagnostic baseline.
+1. ### Deploy to Vercel (Complete):
+  * Deployed at [https://cs3650phase3.vercel.app](https://cs3650phase3.vercel.app).
+  * Vercel **Root Directory**: `phase3_prototype`.
+  * Add the live URL prominently at the top of the repository's root `README.md`.
+2. ### Summative Usability Study (Results and Limitations):
+  * **Task logging:** The results sheet contains 3 task attempts. Task 1 (filter and purchase under $500) was completed twice (41 and 52 seconds; mean 46.5 seconds; 2 total errors; mean SEQ 6.5/7). Task 2 (update profile address) was completed once (33 seconds; 0 errors; SEQ 7/7). Across these attempts, completion was 3/3, mean time was 42 seconds, total errors were 2, and mean SEQ was 6.67/7.
+  * **SUS:** Three responses contain all 9 ratings included in the exported form. The missing standard SUS item 3 was not present in the export; a rating of 5 was supplied for each of these responses based on researcher recollection. The resulting scores are 100, 95, and 97.5 (mean 97.5). Five additional response rows contain only one rating each, and one row is blank; these were excluded.
+  * **Phase 1 comparison:** No Phase 1 task measurements or SUS scores were found. The Phase 1 plan describes the intended baseline and metrics but contains no recorded baseline values, so a numeric comparison is unavailable.
+  * The standard SUS formula is: SUS = [$\sum$(Odd Item Score - 1) + $\sum$(5 - Even Item Scores)] x 2.5
 3. ### Final Repository Deliverables:
-  * `phase3_prototpye/` (Complete Vue 3 + TypeScript source code)
+  * `phase3_prototype/` (Complete Vue 3 + TypeScript source code)
   * `Phase3_Verification_Report.pdf` (or comprehensive `README.md` covering design tokens, audit screenshots, SUS benchmark comparison, and two Post-Mortem Reflection answers)
+
+### Phase 3 Screenshots
+
+**Prototype states**
+
+* [Homepage (desktop)](./screenshots/homepage_top_desktop.png)
+* [Browse parts (desktop)](./screenshots/Browse_parts_desktop.png)
+* [Filtered results (desktop)](./screenshots/filtered_view_desktop.png)
+* [Empty filter results (desktop)](./screenshots/empty_state_filter_desktop.png)
+* [Cart view (desktop)](./screenshots/cart_view_desktop.png)
+* [Profile settings (desktop)](./screenshots/profile_settings_desktop.png)
+* [Homepage (mobile)](./screenshots/top_homepage_mobile.png)
+* [Filtered results (mobile)](./screenshots/filtered_view_mobile.png)
+
+**Accessibility verification**
+
+* [Lighthouse report (desktop)](./screenshots/Desktop_Lighthouse_report.png)
+* [axe DevTools scan (desktop)](./screenshots/axe_devtools_scan_desktop.png)
+* [W3C validation check](./screenshots/W3C_check.png)
