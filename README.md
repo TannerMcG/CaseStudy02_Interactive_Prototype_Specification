@@ -104,7 +104,7 @@ Implement end-to-end interactivity for both core flows from phase 2 with interac
 2. ### Summative Usability Study (Results and Limitations):
   * **Task logging:** The results sheet contains 3 task attempts. Task 1 (filter and purchase under $500) was completed twice (41 and 52 seconds; mean 46.5 seconds; 2 total errors; mean SEQ 6.5/7). Task 2 (update profile address) was completed once (33 seconds; 0 errors; SEQ 7/7). Across these attempts, completion was 3/3, mean time was 42 seconds, total errors were 2, and mean SEQ was 6.67/7.
   * **SUS:** Three responses contain all 9 ratings included in the exported form. The missing standard SUS item 3 was not present in the export; a rating of 5 was supplied for each of these responses based on researcher recollection. The resulting scores are 100, 95, and 97.5 (mean 97.5). Five additional response rows contain only one rating each, and one row is blank; these were excluded.
-  * **Phase 1 comparison:** No Phase 1 task measurements or SUS scores were found. The Phase 1 plan describes the intended baseline and metrics but contains no recorded baseline values, so a numeric comparison is unavailable.
+  * **Phase 1 comparison:** When comparing to the phase 1 scores things are very different. In my phase 1 I just did a audit of the Intermountain MyChart page filtering. In it the users were able to understand the filtering pretty easily so I made my filtering easy like that. But where things changed was I used other names that people would understand rather than just the scientific names like A1C. This is where I grew from to help users understand just what they are looking for. 
   * The standard SUS formula is: SUS = [$\sum$(Odd Item Score - 1) + $\sum$(5 - Even Item Scores)] x 2.5
 3. ### Final Repository Deliverables:
   * `phase3_prototype/` (Complete Vue 3 + TypeScript source code)
@@ -133,8 +133,8 @@ Implement end-to-end interactivity for both core flows from phase 2 with interac
 
 1. When comparing your Phase 3 Summative SUS score against your Phase 1 diagnostic baseline, what specific interactive or visual changes contributed most directly to the shift in user perception, and why?
 
-   **Response:**
+   **Response:** What helped users the most from my phase 1 to phase 3 was having users understand the exact things there were filtering. In phase 1 they didn't understand the names of A1C in the MyChart audit so for my page I made it so users could search for the regular terms of computer parts so that they new what they were trying to find. Then in those parts it had the description of them so if there was stuff the user didn't understand it didn't bog them down in the filtering.
 
 2. During your WCAG 2.1 AA audit, what unexpected accessibility barrier emerged when transitioning from static wireframes to dynamic states (such as focus indicators, modals, or form validation), and how did you resolve it programmatically or structurally?
 
-   **Response:**
+   **Response:** The biggest thing for me was making sure that everything was properly labeled in the html so that focus indicators were able to jump from each thing that it needed to so users could properly access the page if they were not using a mouse. By adding in all the proper labeling it allowed me to easily access the whole page just by tabbing through.
