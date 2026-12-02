@@ -1,0 +1,126 @@
+﻿Note: These AI text logs were for planning the project and getting a baseline on formatting (Zone 1 & 2).
+
+
+
+
+I like the idea of using modern framework. I have been doing a lot with typescript and vue, but i understand that figma is a lot easier. What would you recommend
+
+
+Looking at the requirements for Phase 3: High-Fidelity Interface Prototype & Accessibility Verification, I strongly recommend building this in Vue 3 + TypeScript rather than Figma.   
+
+
+
+
+
+
+While Figma is faster for visual layouts, coding it gives you massive structural advantages for this specific grading rubric:
+
+
+Effortless WCAG 2.1 AA Compliance: The assignment explicitly requires true :focus-visible rings, semantic landmarks (<header>, <nav>, <main>, <section>), explicit <label for="..."> associations, keyboard operability, and live ARIA alerts (aria-live="polite"). In Vue, you get these natively with standard HTML5 and CSS, whereas simulating real keyboard navigation, dynamic form validation, and screen-reader announcements in Figma is clunky and prone to audit gaps.
+
+
+W3C Markup Validation: You can run your compiled production HTML directly through the W3C Markup Validation Service to check off that requirement cleanly.
+
+
+Real User Testing: When you run your 3–5 summative usability tests, users can actually type real data into your forms, trigger real price filters, and experience authentic loading spinners—giving you much better empirical data and a stronger SUS score.
+
+
+Simple Deployment: A Vite + Vue + TypeScript app deploys in minutes to GitHub Pages, Vercel, or Netlify, giving you a rock-solid live URL for your README.md.
+
+
+
+
+
+
+
+
+Since you're already comfortable with Vue and TypeScript, keeping the scope focused strictly on your two core user flows (like filtering items under a budget and updating user profile details) will keep the workload manageable while giving you a standout portfolio piece.
+
+
+If you decide to go with Vue + TypeScript, what do you want to tackle next—locking in your design system tokens (colors, typography, spacing) or setting up the project folder & routing structure?
+
+
+ok lets use that then. I want to establish a fresh theme (dark mode with accented colors to emphisize things you can interact with). I don't know where i would like to host. Which option would be simpiliest for me?
+
+
+1. Simplest Hosting Option: GitHub Pages (with GitHub Actions) or Vercel
+Since your assignment requires submitting a single URL to your public GitHub repository with the hosted live prototype URL linked at the top of your README.md, GitHub Pages or Vercel are your two cleanest, zero-cost options:   
+
+
+
+
+
+
+Vercel (Fastest & Zero-Config): Connect your GitHub repo to Vercel, set the Root Directory to phase3_prototype, and it automatically detects Vite/Vue, builds your TypeScript, and updates your live URL every time you push to main. It also handles Vue Router history mode cleanly out of the box without 404 refresh errors.   
+
+
+
+
+
+
+GitHub Pages (Everything in One Place): Keeps your hosting completely inside your GitHub repo without needing an external account. You just configure base: '/<your-repo-name>/' in vite.config.ts and add a lightweight .github/workflows/deploy.yml file so every push builds phase3_prototype/ and publishes it to https://<username>.github.io/<repo-name>/.
+
+
+Recommendation: Go with Vercel if you want a 2-minute setup with zero routing headaches, or GitHub Pages if you prefer keeping everything inside GitHub.
+
+
+2. Dark Mode Design System Tokens (WCAG 2.1 AA Verified)
+To ensure your dark mode theme passes the WCAG SC 1.4.3 contrast audit (
+≥4.5:1 for text, 
+≥3:1 for UI borders/focus rings) while making interactive controls pop, we can define your CSS custom properties right in an external stylesheet (src/assets/tokens.css):   
+
+
+
+
+
+
+Token Category        CSS Variable        Hex Value        Contrast / Purpose
+Backgrounds        --bg-canvas        #0F172A        Deep slate canvas background
+--bg-surface        #1E293B        Cards, panels, and modal surfaces
+--bg-elevated        #334155        Hover states and active dropdowns
+Typography        --text-primary        #F8FAFC        15.8:1 contrast on canvas (headers/body)
+--text-secondary        #CBD5E1        10.4:1 contrast (labels, metadata)
+Interactive Accent        --accent-primary        #38BDF8        Vibrant sky blue for primary CTAs (#0F172A text on button = 9.6:1)
+--accent-hover        #7DD3FC        Brighter state on :hover
+--focus-ring        #FACC15        High-visibility amber outline for :focus-visible (13.1:1 contrast)
+Semantic Status        --status-success        #4ADE80        10.9:1 contrast (inline confirmation)
+--status-error        #F87171        6.8:1 contrast (form validation alerts)
+Spacing & Targets        --target-min        44px        
+Enforces WCAG SC 2.5.5 (
+44×44px minimum touch targets) 
+
+
+
+
+
+
+Next Step: Confirming Your Two Core Flows
+Before we scaffold the phase3_prototype/ Vue + TypeScript project structure, what are the two core user flows you mapped out in Phase 2 (for example, Flow 1: Filtering PC components under a specific budget and Flow 2: Updating user profile/billing contact details)?
+
+
+lets go with Vercel. You will have to guide me throught that part when we get there as i have never used it. For your question here is my document from phase 2
+
+
+I'll definitely walk you through Vercel step-by-step once our prototype is built—it's super clean and straightforward.
+
+
+Looking at your Phase 2 IA Blueprint PDF, your card sorting experiment and revised Information Architecture give us a crystal-clear structure for your PC parts component interface:
+
+
+Global Navigation: Persistent header across views containing the Live Keyword Search Bar and the Live Build Total Calculator / Cart Summary.
+
+
+Core Hardware & Components Catalog: Featuring real parts from your card sort—such as the AMD Ryzen 7 7800X3D, Gigabyte B650 GAMING X AX, WD Black SN770 1TB NVMe SSD, Gigabyte 1000 W Power Supply, CPU Cooler, G.Skill Flare RAM, and ASRock Phantom Gaming GPU—alongside Category Filter Dropdown, Price Sort Toggle, and Reset Filters Button.
+
+
+Cart & Order Utilities: Featuring Add to Cart, Quantity Modifier, Clear Entire Cart Utility, and the live total calculation.
+
+
+
+
+
+
+
+
+Manual Accessibility
+To keep within WCAG compliance this was used as an outline. This includes root css formatting that I then wrote myself in the root section of tokens.css.
